@@ -52,7 +52,7 @@ Please insert a space between the command and the text.
 - `-d <string>`  
   You can set the quality of the loaded image.  
   The possible settings are only `high` or `low`. The default is `low`.  
-  **This is only effective when used in conjunction with `-i`.**
+  **This works when used in conjunction with `-i`.**
 - `-l <int>`  
   You can set the number of conversations you can go back through. The default is set in the config. One set consists of a user's command and its reply.
 - `-t <float>`  
