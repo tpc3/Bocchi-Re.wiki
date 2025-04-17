@@ -16,6 +16,10 @@ You can check if the bot is operational.
 
 A link to this help page will be displayed.
 
+### models
+
+Displays a list of available models.
+
 ### chat
 
 You can use OpenAI's text generation AI.
@@ -25,22 +29,7 @@ You can use OpenAI's text generation AI.
 Please insert a space between the command and the text.
 
 - `-m <string>`  
-  You can specify the model.  
-  Currently available models include:
-  - gpt-4-32k-0613
-  - gpt-4-32k-0314
-  - gpt-4-32k
-  - gpt-4-0613
-  - gpt-4-0314
-  - gpt-4-1106-preview
-  - gpt-4-vision-preview
-  - gpt-4
-  - gpt-3.5-turbo-1106
-  - gpt-4.5-turbo-0613
-  - gpt-3.5-turbo-0301
-  - gpt-3.5-turbo-16k
-  - gpt-3.5-turbo-16k-0613
-  - gpt-3.5-turbo
+  You can specify the model.
 - `-f <string>`  
   Equips a social filter to return positive words.  
   When used in a reply, it makes the words in the reply more positive.
@@ -59,14 +48,19 @@ Please insert a space between the command and the text.
   You can set the temperature. The value ranges from 0 to 2. The default value is 1.  
   This controls the randomness and creativity of the generated text. Lower values lead to less creative text, while higher values produce more creative text.  
   **It is not recommended to set this simultaneously with top_p.**
-- `-p <flaot64>`  
+- `-p <float64>`  
   You can set top_p. The value ranges from 0 to 1. The default value is 1.  
   This controls the diversity of the generated text. Lower values result in more uniform text, while higher values produce more diverse text.  
   **It is not recommended to set this simultaneously with temperature.**
-- `--maxtokens <int>`  
+- `--max_completion_tokens <int>`  
   You can set the maximum token count available for AI use. The default is set in the config.
 - `--seed <int>`  
   If you specify the same number for the same prompt, you will get the same response. It is not set by default.
+- `--reasoning_effort <string>`  
+  You can set the depth of reasoning for the reasoning model.  
+  The possible values are `high`, `medium`, and `low`. The default is `medium`.
+- `frequency_penalty <float>`  
+  The smaller this value, the more the AI tends to use the same words; the larger, the less it uses the same words. The value ranges from -2.0 to 2.0. The default is 0.
 
 Example: `b.chat -m gpt-4 hi`
 
@@ -101,7 +95,8 @@ Please insert a space between the command and the text.
 - `--style <string>`  
   You can set the style of the image.  
   The possible settings are only `vivid` or `natural`. The default is `vivid`.  
-  `Vivid` generates realistic and dramatic images. `Natural` generates images that are natural but not realistic.
+  `Vivid` generates realistic and dramatic images. `Natural` generates images that are natural but not realistic.  
+  **This parameter can only be used with dall-e-3.**
 
 Example: `b.image -m dall-e-3 cute cat picture`
 
@@ -120,18 +115,12 @@ If no arguments are given, you can check the current settings of the bot. If you
   You can change the model used when no model is specified.
   - `chat`  
     You can set the default model for the `chat` command.
-    - `default`  
-      The model used when no model specification is made.
-    - `latest_3Dot5`  
-      The model used when `gpt-3.5-turbo` is specified. The recommended model is the most recent one.
-    - `latest_4`  
-      The model used when `4` is specified. The recommended model is the most recent one.
   - `image`  
     You can set the default model for the `image` command.
 - `reply <int>`  
   You can set the default number of conversations you can go back through. It is referred to when `-l` is not specified.
-- `maxtokens <int>`  
-  You can set the default token count that the bot can use. It is referred to when `--maxtokens` is not specified.
+- `max_completion_tokens <int>`  
+  You can set the default token count that the bot can use. It is referred to when `--max_completion_tokens` is not specified.
 
 Example: `b.config lang english`
 
