@@ -55,14 +55,25 @@ OpenAIの文章生成AIが使用できます。
 - `--max_completion_tokens <int>`  
 　AIの使用できる最大トークン数を設定できます。  
   デフォルトはコンフィグにて設定できます。
-- `--seed <int>`  
-　同じプロンプトで同じ数を指定すると、同じ回答が返ってきます。  
-  デフォルトでは設定されません。
 - `--reasoning_effort <string>`  
   推論モデルにおける推論の深さを設定できます。  
   設定できる値は`high`、`medium`、`low`です。デフォルトでは`medium`になります。
-- `frequency_penalty <float>`  
-  この値小さくするほどAIが好んで同じ単語を使用し、逆に大きくすると同じ単語を使用しなくなります。値は-2.0から2.0までです。デフォルトの値は0です。
+- `--search`  
+  Web Searchを有効にします。
+- `--user_location <string> <string>`  
+  ユーザーの位置情報を指定できます。Web Searchが有効でないと使用できません。  
+  使用できるのは以下の通りです。
+  - `city <string>`  
+    居住地を自由に入力できます。
+  - `country <string>`  
+    [ISO counrty code](https://en.wikipedia.org/wiki/ISO_3166-1)で国を指定できます。
+  - `region <string>`  
+    居住地域を自由に入力できます。
+  - `timezone <string>`  
+    [IANA timezone](https://timeapi.io/documentation/iana-timezones)でタイムゾーンを指定できます。
+- `--search_context_size <>`  
+  検索の深さを指定できます。  
+  設定できる値は`high`、`medium`、`low`です。デフォルトでは`medium`になります。
 
 例：`b.chat -m gpt-4 hi`
 

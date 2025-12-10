@@ -1,85 +1,99 @@
 # Bocchi-Re
 
-Bocchi-Re is a bot that enables the use of the OpenAI API on Discord.  
+Bocchi-Re is a bot that enables you to use the OpenAI API on Discord.  
 To use the bot, you need tokens for both the Discord bot API and the OpenAI API.
 
 ## Command Prefix
 
-Please interpret commands with the prefix at the beginning (default is `b.`).  
-When the command names listed below are entered following the prefix, those commands will be executed.
+Commands must start with the prefix (default is `b.`).  
+When one of the command names listed below is entered after the prefix, that command will be executed.
 
 ### ping
 
-You can check if the bot is operational.
+Checks whether the bot is alive.
 
 ### help
 
-A link to this help page will be displayed.
+Displays a link to this help page.
 
 ### models
 
-Displays a list of available models.
+Shows a list of available models.
 
 ### chat
 
-You can use OpenAI's text generation AI.
+Uses OpenAI’s text‑generation AI.
 
 #### Parameters
 
-Please insert a space between the command and the text.
+Insert a half‑width space between the command and the text body.
 
 - `-m <string>`  
-  You can specify the model.
+  Specifies the model.
 - `-f <string>`  
-  Equips a social filter to return positive words.  
-  When used in a reply, it makes the words in the reply more positive.
+  Enables a “social filter” that makes responses more positive.  
+  When used as a reply, it converts the words in the message you reply to into more positive wording.
 - `-s <string>`  
-  You can set a system message.  
-  System messages allow you to set situations and such for the AI.
+  Sets the system message.  
+  A system message lets you configure situations, roles, etc. for the AI.
 - `-i <string>`  
-  You can input images. Only URLs are accepted.
+  Lets you provide an image as input. Only URLs are supported.
 - `-d <string>`  
-  You can set the quality of the loaded image.  
-  The possible settings are only `high` or `low`. The default is `low`.  
-  **This works when used in conjunction with `-i`.**
+  Sets the quality of the loaded image.  
+  The allowed values are only `high` or `low`. The default is `low`.  
+  **Only effective when used together with `-i`.**
 - `-l <int>`  
-  You can set the number of conversations you can go back through. The default is set in the config. One set consists of a user's command and its reply.
+  Sets how many past conversation turns to include. The default value can be configured.  
+  One “set” consists of a user command and its reply.
 - `-t <float>`  
-  You can set the temperature. The value ranges from 0 to 2. The default value is 1.  
-  This controls the randomness and creativity of the generated text. Lower values lead to less creative text, while higher values produce more creative text.  
-  **It is not recommended to set this simultaneously with top_p.**
+  Sets the temperature. Valid range is from 0 to 2. The default is 1.  
+  Controls the randomness and creativity of the generated text. Lower values produce less creative, more deterministic text; higher values produce more creative text.  
+  **It is not recommended to use this together with `top_p`.**
 - `-p <float64>`  
-  You can set top_p. The value ranges from 0 to 1. The default value is 1.  
-  This controls the diversity of the generated text. Lower values result in more uniform text, while higher values produce more diverse text.  
-  **It is not recommended to set this simultaneously with temperature.**
+  Sets `top_p`. Valid range is from 0 to 1. The default is 1.  
+  Controls the diversity of the generated text. Lower values produce more uniform text; higher values produce more diverse text.  
+  **It is not recommended to use this together with `temperature`.**
 - `--max_completion_tokens <int>`  
-  You can set the maximum token count available for AI use. The default is set in the config.
-- `--seed <int>`  
-  If you specify the same number for the same prompt, you will get the same response. It is not set by default.
+  Sets the maximum number of tokens the AI can use.  
+  The default value can be configured.
 - `--reasoning_effort <string>`  
-  You can set the depth of reasoning for the reasoning model.  
-  The possible values are `high`, `medium`, and `low`. The default is `medium`.
-- `frequency_penalty <float>`  
-  The smaller this value, the more the AI tends to use the same words; the larger, the less it uses the same words. The value ranges from -2.0 to 2.0. The default is 0.
+  Sets the depth of reasoning for reasoning models.  
+  Allowed values are `high`, `medium`, and `low`. The default is `medium`.
+- `--search`  
+  Enables Web Search.
+- `--user_location <string> <string>`  
+  Specifies the user’s location. This option can only be used when Web Search is enabled.  
+  The following sub‑options are available:
+  - `city <string>`  
+    Freely specify the city where you live.
+  - `country <string>`  
+    Specify the country using an [ISO country code](https://en.wikipedia.org/wiki/ISO_3166-1).
+  - `region <string>`  
+    Freely specify the region where you live.
+  - `timezone <string>`  
+    Specify the time zone using an [IANA timezone](https://timeapi.io/documentation/iana-timezones).
+- `--search_context_size <string>`  
+  Sets how deep the search should go.  
+  Allowed values are `high`, `medium`, and `low`. The default is `medium`.
 
 Example: `b.chat -m gpt-4 hi`
 
 ### image
 
-You can use OpenAI's image generation AI.
+Uses OpenAI’s image‑generation AI.
 
 #### Parameters
 
-Please insert a space between the command and the text.
+Insert a half‑width space between the command and the text body.
 
 - `-m <string>`  
-  You can specify the model.  
-  Currently available models include:
+  Specifies the model.  
+  Currently available models are:
   - dall-e-2
   - dall-e-3 
 - `--size <string>`  
-  You can set the size of the image to be generated.  
-  Below are the sizes you can set for each model:
+  Sets the size of the generated image.  
+  Available sizes by model:
   - dall-e-2
     - 256x256
     - 512x512
@@ -89,41 +103,42 @@ Please insert a space between the command and the text.
     - 1792x1024
     - 1024x1792
 - `--quality <string>`  
-  You can set the quality of the image to be generated.  
-  The possible settings are only `standard` and `hd`. The default is `standard`.  
-  **This parameter can only be used with dall-e-3.**
+  Sets the quality of the generated image.  
+  Allowed values are only `standard` and `hd`. The default is `standard`.  
+  **This parameter can be used only with dall-e-3.**
 - `--style <string>`  
-  You can set the style of the image.  
-  The possible settings are only `vivid` or `natural`. The default is `vivid`.  
-  `Vivid` generates realistic and dramatic images. `Natural` generates images that are natural but not realistic.  
-  **This parameter can only be used with dall-e-3.**
+  Sets the style of the generated image.  
+  Allowed values are only `vivid` or `natural`. The default is `vivid`.  
+  `vivid` produces realistic, dramatic images, while `natural` produces more natural but less photorealistic images.  
+  **This parameter can be used only with dall-e-3.**
 
 Example: `b.image -m dall-e-3 cute cat picture`
 
 ### config
 
-You can check and change the bot's settings.  
-If no arguments are given, you can check the current settings of the bot. If you specify items with arguments, you can change the settings.
+Allows you to view and change the bot’s configuration.  
+If you provide no arguments, the current configuration is displayed. If you specify an item and its value as arguments, that configuration is updated.
 
-#### Setting Items
+#### Configuration Items
 
 - `prefix <string>`  
-  You can change the bot's prefix. The default is `b.`.
+  Changes the bot’s command prefix. The default is `b.`.
 - `lang <string>`  
-  You can change the language used by the bot. The available languages are only `japanese` and `english`. The default is `japanese`.
-- `model <model/image> <string>`  
-  You can change the model used when no model is specified.
+  Changes the language used by the bot. The only supported values are `japanese` and `english`. The default is `japanese`.
+- `model <chat|image> <string>`  
+  Changes the default model used when no model is specified.  
   - `chat`  
-    You can set the default model for the `chat` command.
+    Sets the default model used for the `chat` command.
   - `image`  
-    You can set the default model for the `image` command.
+    Sets the default model used for the `image` command.
 - `reply <int>`  
-  You can set the default number of conversations you can go back through. It is referred to when `-l` is not specified.
-- `max_completion_tokens <int>`  
-  You can set the default token count that the bot can use. It is referred to when `--max_completion_tokens` is not specified.
+  Sets the default number of past conversation turns to include. This is used when `-l` is not specified.
+- `maxconpletiontokens <int>`  
+  Sets the default number of tokens the bot can use. This is used when `--max_completion_tokens` is not specified.
 
 Example: `b.config lang english`
 
 ### cost
 
-You can check the API fees used in the current month. If the bot's language is set to Japanese, the response will be in yen, and if set to English, it will be in dollars.
+Displays the total API cost used in the current month.  
+If the bot’s language is set to Japanese, the amount is shown in yen; if set to English, it is shown in US dollars.
